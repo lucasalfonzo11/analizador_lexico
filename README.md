@@ -57,14 +57,14 @@ git clone https://github.com/lucasalfonzo11/analizador_lexico.git
 cd analizador_lexico
 ```
 
-#### Paso 3: Compilar el proyecto
+#### Paso 3: Instalar y compilar el proyecto
 ```bash
-mvn compile
+mvn clean install
 ```
 
 #### Paso 4: Ejecutar con archivos de ejemplo
 ```bash
-java -cp target/classes fpuna.edu.py.Main fuente.txt output.txt
+java -cp target/classes fpuna.edu.py.Main fuente_ejemplo.txt output.txt
 ```
 
 ## Tokens Reconocidos
@@ -125,15 +125,27 @@ analizador_lexico/
 cd "ruta/a/analizador_lexico"
 ```
 
-### Paso 2: Compilar con Maven
+### Paso 1: Limpiar e instalar dependencias
+
+```bash
+mvn clean install
+```
+
+### Paso 2: Compilar con Maven (opcional después de install)
 
 ```bash
 mvn compile
 ```
 
+**Recomendación**: En la primera instalación usa `mvn clean install` que incluye la compilación.
+
 Este comando:
+- Limpia archivos compilados anteriores (`clean`)
 - Descarga las dependencias necesarias (si las hubiera)
 - Compila todos los archivos `.java`
+- Ejecuta tests (si los hubiera)
+- Empaqueta el proyecto
+- Instala en el repositorio local
 - Genera los archivos `.class` en el directorio `target/classes`
 
 ### Verificación de Compilación
@@ -272,7 +284,7 @@ EOF
 
 ### Comando de ejecución:
 ```bash
-mvn compile
+mvn clean install
 java -cp target/classes fpuna.edu.py.Main ejemplo.json resultado.txt
 ```
 
@@ -298,9 +310,15 @@ EOF
 - Agregar Maven al PATH del sistema
 
 ### Error: "Could not find or load main class"
-- Verificar que el proyecto esté compilado: `mvn compile`
+- Verificar que el proyecto esté compilado correctamente: `mvn clean install`
+- Si persiste, probar solo: `mvn compile`
 - Verificar la ruta del classpath: `-cp target/classes`
 - Verificar el nombre completo de la clase: `fpuna.edu.py.Main`
+
+### Error de compilación o dependencias
+- Limpiar y reinstalar: `mvn clean install`
+- Si hay problemas de cache: `mvn clean compile -U`
+- Verificar que `target/` esté siendo generado correctamente
 
 ### Error: "Uso: java Main <entrada> <salida>"
 - Verificar que se proporcionen ambos argumentos (archivo de entrada y salida)
@@ -353,11 +371,11 @@ git clone https://github.com/lucasalfonzo11/analizador_lexico.git
 # 2. Entrar al directorio
 cd analizador_lexico
 
-# 3. Compilar
-mvn compile
+# 3. Instalar y compilar
+mvn clean install
 
 # 4. Ejecutar con ejemplo
-java -cp target/classes fpuna.edu.py.Main fuente.txt output.txt
+java -cp target/classes fpuna.edu.py.Main fuente_ejemplo.txt output.txt
 ```
 
 ## Notas Adicionales
